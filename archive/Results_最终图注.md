@@ -1,0 +1,27 @@
+# Results 最终图注
+
+Fig. 1. Full-frequency temporal window masking. Displays the impact of fully masking all frequency components within predefined temporal windows. The largest accuracy drop appears in the V1 peak window (52-152 ms, Delta = 0.190), followed by the N170/Thorpe window (152-300 ms, Delta = 0.140), indicating that early visual processing stages contribute most strongly to the model's classification performance, whereas late processing between 500 and 800 ms adds comparatively limited decoding value.
+
+Fig. 2. STFT time-frequency masking heatmap. Illustrates the Top-1 accuracy drop after masking seven frequency bands across five time windows (35 conditions in total). Warmer cells indicate larger impairment, cooler cells indicate smaller impact, and asterisks mark statistical significance (* p < 0.05 uncorrected, ** q < 0.05 FDR corrected); the dominant effects are concentrated in T1 x alpha and T2 x beta, whereas gamma-band conditions remain close to zero across all windows.
+
+Fig. 3. Top-10 most important time-frequency features. Displays the ten masking conditions that caused the largest performance decrease, with red and blue bars representing the Top-1 and Top-5 accuracy drops, respectively. T1 x alpha and T2 x beta stand out as the leading significant features, indicating that decoding depends primarily on a compact hierarchy of early alpha- and mid-latency beta-related structure rather than on broadband power changes.
+
+Fig. 4. Amplitude scaling dose-response curve. Shows the accuracy variation under different amplitude scaling factors (alpha: 0 to 2.0). For T1 x alpha, suppressing amplitude produces a slight performance gain whereas amplifying it degrades accuracy, suggesting that this early alpha component behaves more like an inhibitory or noise-like signal in the present visual decoding task.
+
+Fig. 5. Phase randomization impact. Plots the Top-1 accuracy drop as temporal phase structure is progressively destroyed (randomization ratio 0.0 to 1.0) while preserving the power spectral density. The sharp collapse observed for T2 x beta at full randomization indicates that the model relies on fine-grained phase-locked temporal dynamics rather than on spectral energy alone.
+
+Fig. 6. Gaussian noise robustness test. Illustrates the model's response to additive white Gaussian noise injected into selected time-frequency bins across different signal-to-noise ratios. Performance for T2 x beta remains relatively stable until the SNR falls below 0 dB, after which accuracy declines rapidly, indicating robustness to moderate noise as long as the core signal structure remains identifiable.
+
+Fig. 7. Perturbation comparison at maximum strength. Provides a summary of the Top-1 accuracy drop produced by three perturbation strategies applied at their strongest settings: amplitude scaling (alpha = 0), phase randomization (ratio = 1.0), and noise injection (SNR = -10 dB). Across the key conditions, the strong effect of phase randomization highlights the importance of temporal phase structure relative to amplitude-only modulation.
+
+Fig. 8. Intra-subject time-frequency masking heatmap. Shows the group-level Top-1 accuracy drop under 35 masking conditions in the intra-subjects setting. The dominant hotspot is located at T1 x alpha, a secondary elevation appears at T2 x beta, and significance is annotated with asterisks (* p < 0.05, ** q < 0.05, FDR corrected), indicating that within-subject generalization is driven mainly by a compact early-to-mid latency low-frequency pattern.
+
+Fig. 9. Intra-subject Top-10 time-frequency features. Displays the ten highest-impact masking conditions in the intra-subjects setting, with paired Top-1 and Top-5 accuracy drops and the same significance convention as Fig. 8. T1 x alpha remains the leading feature by a clear margin, followed by T2 x beta and a lower tier of delta-, theta-, and beta-related conditions.
+
+Fig. 10. Intra-subject full condition accuracy-drop profile. Presents the ordered Top-1 and Top-5 accuracy drops across all masking conditions for intra-subject generalization. The distribution shows a steep high-impact head followed by a long low-impact tail, indicating that performance depends on a limited subset of critical temporal-frequency bins rather than on broadly distributed contributions across the full grid.
+
+Fig. 11. Inter-subject time-frequency masking heatmap. Shows the group-level Top-1 accuracy drop under the same 35 masking conditions in the inter-subjects setting. T1 x alpha remains the dominant hotspot, but the surrounding pattern is flatter and more distributed across T2 and T3 low-frequency bins, indicating weaker separation among secondary conditions during cross-subject transfer.
+
+Fig. 12. Inter-subject Top-10 time-frequency features. Displays the ten highest-impact masking conditions for inter-subject generalization, with paired Top-1 and Top-5 accuracy drops. T1 x alpha remains the leading transferable feature, while the remaining top ranks are shared more evenly across several T2 and T3 low-frequency conditions, reflecting a smaller and more diffuse transferable core.
+
+Fig. 13. Inter-subject full condition accuracy-drop profile. Presents the ordered Top-1 and Top-5 accuracy drops across all masking conditions for inter-subject generalization. The descending curve is flatter than in the intra-subjects setting, showing that cross-subject decoding preserves the same broad early-alpha and mid-latency low-frequency scaffold but with reduced contrast between critical and non-critical bins.
